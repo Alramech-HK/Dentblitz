@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>DentBlitz — Читалка и Блиц</title>
+<title>DentBlitz 2.0 — Читалка и Блиц</title>
 <style>
   :root {
     --bg: #0b0f17;
@@ -35,77 +35,42 @@
     padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
   header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    position: sticky; top: 0; z-index: 20;
     background: rgba(11, 15, 23, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
   .brand span { color: var(--accent); }
   .stats-pill {
-    display: flex;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 999px;
+    display: flex; gap: 10px; font-size: 13px; font-weight: 600;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px;
   }
   main { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
   .hidden { display: none !important; }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
   }
   .h2 { font-size: 18px; font-weight: 700; margin: 0 0 10px; }
   .muted { color: var(--muted); font-size: 14px; }
   .chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
     scrollbar-width: none;
   }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex: 0 0 auto;
-    background: var(--card2);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 7px 13px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+    flex: 0 0 auto; background: var(--card2); color: var(--muted);
+    border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .chip.active {
-    background: rgba(56, 189, 248, 0.16);
-    color: var(--accent);
-    border-color: var(--accent);
-  }
+  .chip.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent); }
   .btn {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 13px 16px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    color: var(--text);
-    background: var(--card2);
-    border: 1px solid var(--border);
+    width: 100%; border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 700;
+    cursor: pointer; color: var(--text); background: var(--card2); border: 1px solid var(--border);
     transition: transform 0.08s ease;
   }
   .btn:active { transform: scale(0.98); }
@@ -117,164 +82,95 @@
   .row { display: flex; gap: 10px; }
   .row > * { flex: 1; }
   .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: rgba(56, 189, 248, 0.14);
-    color: var(--accent);
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px;
+    border-radius: 8px; background: rgba(56, 189, 248, 0.14); color: var(--accent);
   }
   .badge-new { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
   .badge-repeat { background: var(--warn-bg); color: var(--warn); }
   .badge-known { background: var(--ok-bg); color: var(--ok); }
+  .badge-type { background: #1e293b; color: #cbd5e1; }
   .opt-btn {
-    width: 100%;
-    text-align: left;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 13px 14px;
-    border-radius: 12px;
-    font-size: 15px;
-    line-height: 1.4;
-    margin-bottom: 9px;
-    cursor: pointer;
-    display: block;
+    width: 100%; text-align: left; background: var(--card2); border: 1px solid var(--border);
+    color: var(--text); padding: 13px 14px; border-radius: 12px; font-size: 15px;
+    line-height: 1.4; margin-bottom: 9px; cursor: pointer; display: block;
   }
   .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #bbf7d0; }
   .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #fecaca; }
+  .step-done {
+    background: var(--ok-bg); border: 1px solid var(--ok); color: #dcfce7;
+    padding: 10px 12px; border-radius: 10px; font-size: 14px; margin-bottom: 6px;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .step-num {
+    background: var(--ok); color: #052e16; font-weight: 800; font-size: 12px;
+    min-width: 22px; height: 22px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .flip-front {
+    background: var(--card2); border: 1px dashed var(--border); border-radius: 14px;
+    padding: 26px 16px; text-align: center; margin: 10px 0 14px; cursor: pointer;
+  }
+  .flip-title { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 8px; }
   .theory-box {
-    background: rgba(56, 189, 248, 0.08);
-    border-left: 3px solid var(--accent);
-    padding: 12px 14px;
-    border-radius: 0 12px 12px 0;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 12px 0;
+    background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--accent);
+    padding: 12px 14px; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; margin: 12px 0;
   }
   .full-box {
-    background: #0e1420;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.65;
-    white-space: pre-wrap;
+    background: #0e1420; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; margin-top: 12px; font-size: 15px; line-height: 1.65; white-space: pre-wrap;
   }
-  .progress-wrap {
-    height: 6px;
-    background: var(--card2);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
+  .progress-wrap { height: 6px; background: var(--card2); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
   .progress-bar { height: 100%; background: var(--accent); transition: width 0.25s; }
   input[type="text"], textarea, select {
-    width: 100%;
-    background: #0d131f;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-size: 15px;
-    font-family: inherit;
-    margin-bottom: 10px;
+    width: 100%; background: #0d131f; border: 1px solid var(--border); color: var(--text);
+    border-radius: 12px; padding: 11px 13px; font-size: 15px; font-family: inherit; margin-bottom: 10px;
   }
   textarea { min-height: 95px; resize: vertical; }
   label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
   .lib-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-    cursor: pointer;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer;
   }
   .lib-title { font-weight: 700; font-size: 16px; margin: 6px 0 4px; }
-  .lib-preview { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lib-preview {
+    font-size: 13px; color: var(--muted); display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
   .nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 30;
-    background: rgba(14, 19, 31, 0.96);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border);
-    display: flex;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(14, 19, 31, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); display: flex;
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
   }
   .nav-btn {
-    flex: 1;
-    background: none;
-    border: none;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 4px;
-    cursor: pointer;
+    flex: 1; background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 12px; font-weight: 600; padding: 6px 4px; cursor: pointer;
   }
   .nav-btn.active { color: var(--accent); }
   .nav-ico { font-size: 20px; line-height: 1; }
   .modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    z-index: 50;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+    z-index: 50; display: flex; align-items: flex-end; justify-content: center;
   }
   .modal {
-    width: 100%;
-    max-width: 680px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    border-radius: 20px 20px 0 0;
-    padding: 18px 16px 28px;
+    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+    background: var(--card); border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0; padding: 18px 16px 28px;
   }
   .toast {
-    position: fixed;
-    top: 66px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1e293b;
-    border: 1px solid var(--accent);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    z-index: 99;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    position: fixed; top: 66px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; border: 1px solid var(--accent); color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.5); max-width: 90%; text-align: center;
   }
-  .check-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    margin: 10px 0 14px;
-    cursor: pointer;
-  }
+  .check-row { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 10px 0 14px; cursor: pointer; }
   .check-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-  .subtabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .subtabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
   .subtab {
-    flex: 1;
-    padding: 9px 6px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 10px;
-    cursor: pointer;
+    flex: 1 0 auto; padding: 9px 10px; font-size: 12px; font-weight: 700; text-align: center;
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 10px; cursor: pointer; white-space: nowrap;
   }
   .subtab.active { background: var(--accent2); color: #fff; border-color: var(--accent); }
   .opt-input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -285,7 +181,7 @@
 <body>
 
 <header>
-  <div class="brand">Dent<span>Blitz</span></div>
+  <div class="brand">Dent<span>Blitz</span> <small style="font-size:11px; color:var(--muted);">2.0</small></div>
   <div class="stats-pill">
     <span id="hdrStreak">🔥 0</span>
     <span id="hdrKnown">✅ 0/0</span>
@@ -294,37 +190,37 @@
 
 <main>
   <div id="storageWarn" class="card hidden" style="border-color: var(--warn); background: var(--warn-bg);">
-    ⚠️ Браузер ограничил локальное сохранение (например, при открытии файла напрямую без сайта). Данные сохранятся только до закрытия вкладки.
+    ⚠️ Браузер ограничил сохранение. Открывайте сайт по вашей ссылке GitHub Pages.
   </div>
 
   <!-- ВКЛАДКА 1: БЛИЦ -->
   <section id="tab-blitz">
     <div id="blitz-setup" class="card">
-      <div class="h2">⚡ 5-минутный клинический блиц</div>
-      <p class="muted" style="margin-top:0;">Выберите тему и формат. Сначала освежаем 1–2 тезиса теории, затем решаем мини-кейс.</p>
+      <div class="h2">⚡ Тренажёр: 5 минут</div>
+      <p class="muted" style="margin-top:0;">Кейсы, инструменты/термины и сборка этапов лечения по порядку.</p>
 
-      <label>Тема (тег):</label>
+      <label>Предмет / Тег:</label>
       <div id="blitzTagChips" class="chips"></div>
 
-      <label>Сколько карточек в сессии:</label>
+      <label>Карточек в сессии:</label>
       <div class="row" style="margin-bottom:12px;">
-        <button class="chip active" data-limit="5" onclick="setLimit(5, this)">5 карт (~3 мин)</button>
-        <button class="chip" data-limit="10" onclick="setLimit(10, this)">10 карт (~5 мин)</button>
+        <button class="chip active" data-limit="5" onclick="setLimit(5, this)">5 карт</button>
+        <button class="chip" data-limit="10" onclick="setLimit(10, this)">10 карт</button>
         <button class="chip" data-limit="999" onclick="setLimit(999, this)">Все</button>
       </div>
 
       <label class="check-row">
         <input type="checkbox" id="chkOnlyDue" checked>
-        <span>Приоритет новым и «на повтор»</span>
+        <span>Сначала новые и «на повтор»</span>
       </label>
       <label class="check-row">
         <input type="checkbox" id="chkTheoryFirst" checked>
-        <span>Показывать короткую теорию перед кейсом</span>
+        <span>Перед кейсом показывать краткую шпаргалку</span>
       </label>
 
       <button class="btn btn-primary" onclick="startBlitz()">▶ Начать блиц</button>
       <p class="muted" style="font-size:12px; margin:12px 0 0; text-align:center;">
-        Демо-база для старта. Сверяйте клинические протоколы с учебниками.
+        Учебная база. Клинические протоколы сверяйте со своей кафедрой.
       </p>
     </div>
 
@@ -339,7 +235,7 @@
 
     <div id="blitz-done" class="card hidden" style="text-align:center; padding:24px 16px;">
       <div style="font-size:40px; margin-bottom:8px;">🦷</div>
-      <div class="h2">Сессия завершена!</div>
+      <div class="h2">Отличная сессия!</div>
       <p id="blitzDoneText" class="muted"></p>
       <div class="row" style="margin-top:16px;">
         <button class="btn btn-primary" onclick="startBlitz()">Ещё раунд</button>
@@ -348,58 +244,107 @@
     </div>
   </section>
 
-  <!-- ВКЛАДКА 2: БАЗА И СОРТИРОВЩИК -->
+  <!-- ВКЛАДКА 2: БАЗА -->
   <section id="tab-lib" class="hidden">
     <div class="card" style="padding:12px 14px;">
-      <input type="text" id="libSearch" placeholder="🔍 Поиск по тексту, вопросу или тегу..." oninput="renderLibrary()">
+      <input type="text" id="libSearch" placeholder="🔍 Поиск термина, инструмента или темы..." oninput="renderLibrary()">
       <div id="libTagChips" class="chips" style="margin-bottom:8px;"></div>
-      <div class="row">
-        <select id="libStatusFilter" onchange="renderLibrary()" style="margin:0;">
-          <option value="all">Все статусы</option>
-          <option value="repeat">На повтор</option>
-          <option value="new">Новые</option>
-          <option value="known">Выученные</option>
-        </select>
-      </div>
+      <select id="libStatusFilter" onchange="renderLibrary()" style="margin:0;">
+        <option value="all">Все статусы</option>
+        <option value="repeat">На повтор</option>
+        <option value="new">Новые</option>
+        <option value="known">Выученные</option>
+      </select>
     </div>
     <div id="libCount" class="muted" style="margin:0 4px 10px; font-size:13px;"></div>
     <div id="libList"></div>
   </section>
 
-  <!-- ВКЛАДКА 3: ДОБАВИТЬ И ОБМЕН -->
+  <!-- ВКЛАДКА 3: ДОБАВИТЬ -->
   <section id="tab-add" class="hidden">
     <div class="subtabs">
-      <div class="subtab active" id="st-manual" onclick="switchAddMode('manual')">✏️ Карточка</div>
-      <div class="subtab" id="st-slice" onclick="switchAddMode('slice')">✂️ Нарезать текст</div>
-      <div class="subtab" id="st-io" onclick="switchAddMode('io')">🔄 ИИ / Друзья</div>
+      <div class="subtab active" id="st-io" onclick="switchAddMode('io')">🔄 ИИ / Файлы</div>
+      <div class="subtab" id="st-list" onclick="switchAddMode('list')">⚡ Списком</div>
+      <div class="subtab" id="st-manual" onclick="switchAddMode('manual')">✏️ Вручную</div>
+      <div class="subtab" id="st-slice" onclick="switchAddMode('slice')">✂️ Нарезать</div>
+    </div>
+
+    <!-- ИИ и Файлы (первым для удобства) -->
+    <div id="add-io">
+      <div class="card">
+        <div class="h2">📥 Вставить карточки из чата (JSON)</div>
+        <p class="muted" style="margin-top:0;">Скиньте в чат с ИИ ваш PDF или тему → скопируйте ответ → вставьте сюда:</p>
+        <textarea id="ioInput" placeholder='Вставьте сюда JSON-код [...]'></textarea>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn btn-ok" onclick="importJSON()">➕ Добавить в базу</button>
+          <label class="btn" style="text-align:center; margin:0; display:flex; align-items:center; justify-content:center;">
+            📂 .json / .csv
+            <input type="file" accept=".json,.csv,text/csv,application/json,text/plain" style="display:none;" onchange="importFromFile(event)">
+          </label>
+        </div>
+        <button class="btn btn-sm" style="width:100%;" onclick="copyAIPrompt()">📋 Скопировать задание-шаблон для ИИ</button>
+      </div>
+
+      <div class="card">
+        <div class="h2">📤 Поделиться с другом / Сохранить</div>
+        <label>Какую тему выгрузить:</label>
+        <select id="exportTagSelect"></select>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn" onclick="exportJSON(true)">📋 Скопировать</button>
+          <button class="btn btn-primary" onclick="exportJSON(false)">💾 Скачать .json</button>
+        </div>
+        <button class="btn btn-bad btn-sm" style="width:100%; margin-top:8px;" onclick="resetDemoData()">🔄 Сбросить до 12 стартовых карт</button>
+      </div>
+    </div>
+
+    <!-- Быстрый список Термин - Суть -->
+    <div id="add-list" class="card hidden">
+      <div class="h2">⚡ Быстрый словарь (списком)</div>
+      <p class="muted" style="margin-top:0;">Пишите с новой строки через тире: <b>Название — для чего нужен</b>. Удобно для инструментов и латинских терминов.</p>
+      <label>Предмет / Тег:</label>
+      <input type="text" id="lTag" placeholder="#инструменты">
+      <label>Список (по одному пункту на строку):</label>
+      <textarea id="lBody" style="min-height:170px;" placeholder="Люксатор — аккуратное рассечение периодонтальной связки при удалении&#10;Элеватор прямой — удаление корней и зубов на верхней челюсти"></textarea>
+      <button class="btn btn-primary" onclick="addBulkList()">⚡ Создать карточки</button>
     </div>
 
     <!-- Вручную -->
-    <div id="add-manual" class="card">
-      <div class="h2" id="manualTitleHdr">Новая карточка / кейс</div>
-      <label>Предмет / Тег (например: #терапия, #хирургия)</label>
+    <div id="add-manual" class="card hidden">
+      <div class="h2" id="manualTitleHdr">Новая карточка</div>
+      <label>Тип карточки:</label>
+      <select id="fType" onchange="toggleManualFields()">
+        <option value="quiz">🎯 Клинический мини-кейс (тест)</option>
+        <option value="order">🪜 Порядок лечения (собрать шаги)</option>
+        <option value="flip">🏷 Термин / Инструмент (флип)</option>
+      </select>
+
+      <label>Предмет / Тег</label>
       <input type="text" id="fTag" placeholder="#терапия">
+      <label>Название темы / термина</label>
+      <input type="text" id="fTitle" placeholder="Например: Экскаватор или Этапы пломбирования">
 
-      <label>Заголовок темы</label>
-      <input type="text" id="fTitle" placeholder="Например: Острый пульпит и периодонтит">
+      <label>Краткое описание / шпаргалка</label>
+      <textarea id="fTheory" placeholder="Суть в 2-3 строках..."></textarea>
 
-      <label>1–2 тезиса теории (для быстрого повтора перед вопросом)</label>
-      <textarea id="fTheory" placeholder="Краткая шпаргалка на 2-3 строки..."></textarea>
+      <div id="boxOrderFields" class="hidden">
+        <label>Этапы ПО ПОРЯДКУ (каждый шаг с новой строки, 1-й сверху):</label>
+        <textarea id="fSteps" style="min-height:130px;" placeholder="Раскрытие полости&#10;Расширение&#10;Некрэктомия&#10;Формирование&#10;Финирование"></textarea>
+      </div>
 
-      <label>Полный фрагмент текста (для вдумчивого чтения)</label>
-      <textarea id="fFull" style="min-height:120px;" placeholder="Сюда вставьте подробный конспект из учебника или лекции..."></textarea>
+      <div id="boxQuizFields">
+        <label>Вопрос / мини-кейс:</label>
+        <textarea id="fQ" placeholder="Пациент жалуется на..."></textarea>
+        <label>Варианты (отметьте кружком правильный):</label>
+        <div class="opt-input-row"><input type="radio" name="fCorrect" value="0" checked><input type="text" id="fOpt0" placeholder="Вариант 1"></div>
+        <div class="opt-input-row"><input type="radio" name="fCorrect" value="1"><input type="text" id="fOpt1" placeholder="Вариант 2"></div>
+        <div class="opt-input-row"><input type="radio" name="fCorrect" value="2"><input type="text" id="fOpt2" placeholder="Вариант 3 (по желанию)"></div>
+        <div class="opt-input-row"><input type="radio" name="fCorrect" value="3"><input type="text" id="fOpt3" placeholder="Вариант 4 (по желанию)"></div>
+        <label>Пояснение к ответу</label>
+        <textarea id="fExp" placeholder="Почему ответ верный..."></textarea>
+      </div>
 
-      <label>Клинический мини-кейс / вопрос (необязательно для чистой читалки)</label>
-      <textarea id="fQ" placeholder="Пациент жалуется на боль при накусывании..."></textarea>
-
-      <label>Варианты ответа (отметьте кружком правильный):</label>
-      <div class="opt-input-row"><input type="radio" name="fCorrect" value="0" checked><input type="text" id="fOpt0" placeholder="Вариант 1"></div>
-      <div class="opt-input-row"><input type="radio" name="fCorrect" value="1"><input type="text" id="fOpt1" placeholder="Вариант 2"></div>
-      <div class="opt-input-row"><input type="radio" name="fCorrect" value="2"><input type="text" id="fOpt2" placeholder="Вариант 3 (по желанию)"></div>
-      <div class="opt-input-row"><input type="radio" name="fCorrect" value="3"><input type="text" id="fOpt3" placeholder="Вариант 4 (по желанию)"></div>
-
-      <label>Пояснение (почему ответ верный)</label>
-      <textarea id="fExp" placeholder="Краткое объяснение после ответа..."></textarea>
+      <label>Полный текст из учебника (необязательно)</label>
+      <textarea id="fFull" style="min-height:95px;" placeholder="Подробный разбор для чтения..."></textarea>
 
       <div class="row">
         <button class="btn btn-primary" onclick="saveManualCard()">💾 Сохранить</button>
@@ -407,59 +352,25 @@
       </div>
     </div>
 
-    <!-- Нарезка длинного текста -->
+    <!-- Нарезка текста -->
     <div id="add-slice" class="card hidden">
-      <div class="h2">✂️ Быстрая нарезка лекции</div>
-      <p class="muted" style="margin-top:0;">Вставьте большой текст — программа сама нарежет его по абзацам на удобные карточки для чтения в паузах и проставит тег.</p>
-      <label>Тег для всех кусочков:</label>
+      <div class="h2">✂️ Нарезать длинную лекцию</div>
+      <p class="muted" style="margin-top:0;">Вставьте большой кусок текста — программа порежет его на карточки по абзацам.</p>
+      <label>Тег:</label>
       <input type="text" id="sTag" placeholder="#ортопедия">
-      <label>Общий заголовок (к нему добавится № части):</label>
-      <input type="text" id="sTitle" placeholder="Например: Препарирование под металлокерамику">
-      <label>Вставьте длинный текст:</label>
-      <textarea id="sBody" style="min-height:170px;" placeholder="Вставьте текст лекции или статьи целиком..."></textarea>
-      <button class="btn btn-primary" onclick="sliceLongText()">✂️ Нарезать и сохранить в базу</button>
-    </div>
-
-    <!-- ИИ и Обмен -->
-    <div id="add-io" class="hidden">
-      <div class="card">
-        <div class="h2">🤖 Сортировка через чат с ИИ</div>
-        <p class="muted" style="margin-top:0;">Чтобы не сортировать лекции руками: скопируйте задание, скиньте его в чат с ИИ вместе со своим конспектом, а ответ вставьте ниже.</p>
-        <button class="btn btn-primary" onclick="copyAIPrompt()">📋 Скопировать задание для ИИ</button>
-      </div>
-
-      <div class="card">
-        <div class="h2">📥 Импорт (от ИИ или от друга)</div>
-        <textarea id="ioInput" placeholder='Вставьте сюда JSON-код [...]'></textarea>
-        <div class="row" style="margin-bottom:10px;">
-          <button class="btn btn-ok" onclick="importJSON(false)">➕ Добавить к моим</button>
-          <label class="btn" style="text-align:center; margin:0; display:flex; align-items:center; justify-content:center;">
-            📂 Из файла .json
-            <input type="file" accept=".json,application/json,text/plain" style="display:none;" onchange="importFromFile(event)">
-          </label>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="h2">📤 Поделиться / Резервная копия</div>
-        <label>Какую тему выгрузить:</label>
-        <select id="exportTagSelect"></select>
-        <div class="row" style="margin-bottom:10px;">
-          <button class="btn" onclick="exportJSON(true)">📋 Скопировать текстом</button>
-          <button class="btn btn-primary" onclick="exportJSON(false)">💾 Скачать .json</button>
-        </div>
-        <button class="btn btn-bad btn-sm" style="width:100%; margin-top:8px;" onclick="resetDemoData()">🔄 Вернуть стартовую демо-базу</button>
-      </div>
+      <label>Заголовок:</label>
+      <input type="text" id="sTitle" placeholder="Название темы">
+      <label>Длинный текст:</label>
+      <textarea id="sBody" style="min-height:170px;" placeholder="Вставьте текст целиком..."></textarea>
+      <button class="btn btn-primary" onclick="sliceLongText()">✂️ Нарезать и сохранить</button>
     </div>
   </section>
 </main>
 
-<!-- МОДАЛЬНОЕ ОКНО ЧИТАЛКИ -->
 <div id="readerModal" class="modal-bg hidden" onclick="if(event.target===this) closeReader()">
   <div class="modal" id="readerBody"></div>
 </div>
 
-<!-- НИЖНЕЕ МЕНЮ -->
 <nav class="nav">
   <button class="nav-btn active" id="nav-blitz" onclick="switchTab('blitz')">
     <span class="nav-ico">⚡</span><span>Блиц</span>
@@ -479,80 +390,139 @@ const STORAGE_KEY = 'dentblitz_v1';
 
 const DEMO_CARDS = [
   {
-    id: 'demo-1',
-    tag: '#терапия',
+    id: 'demo-1', type: 'quiz', tag: '#терапия',
     title: 'Классификация кариеса по Блэку (I–VI)',
-    theory: 'I класс — естественные ямки и фиссуры. II класс — контактные поверхности моляров и премоляров. III — контактные фронтальных без угла, IV — с углом/режущим краем. V — пришеечная область, VI — бугры и режущие края.',
-    fullText: '[Демо-пример]\nКлассификация кариозных полостей по Г. Блэку (дополненная VI классом):\n• Класс I — фиссуры и естественные ямки (моляры, премоляры, слепые ямки резцов).\n• Класс II — контактные (апроксимальные) поверхности премоляров и моляров.\n• Класс III — контактные поверхности резцов и клыков без нарушения режущего края.\n• Класс IV — контактные поверхности резцов и клыков с нарушением угла и режущего края.\n• Класс V — пришеечная область всех групп зубов (вестибулярная/оральная).\n• Класс VI — атипичная локализация: режущие края фронтальных и вершины бугров жевательных зубов.',
-    question: 'На осмотре выявлена кариозная полость на контактной поверхности зуба 11 с разрушением медиального угла режущего края. Какой это класс по Блэку?',
+    theory: 'I класс — ямки и фиссуры. II — контактные моляров/премоляров. III — контактные фронтальных без угла, IV — с углом/режущим краем. V — пришеечная область, VI — бугры и режущие края.',
+    fullText: 'Классификация кариозных полостей по Г. Блэку (дополненная VI классом):\n• Класс I — фиссуры и естественные ямки.\n• Класс II — контактные поверхности премоляров и моляров.\n• Класс III — контактные поверхности резцов и клыков без нарушения режущего края.\n• Класс IV — контактные поверхности резцов и клыков с нарушением угла и режущего края.\n• Класс V — пришеечная область всех групп зубов.\n• Класс VI — режущие края фронтальных и вершины бугров жевательных зубов.',
+    question: 'Кариозная полость на контактной поверхности зуба 11 с разрушением медиального угла режущего края. Какой это класс по Блэку?',
     options: ['II класс', 'III класс', 'IV класс', 'VI класс'],
     correct: 2,
-    explanation: 'Фронтальные зубы (резцы и клыки) на контактной поверхности БЕЗ скола угла — III класс, а С нарушением угла/режущего края — IV класс.',
+    explanation: 'Фронтальные зубы на контактной поверхности БЕЗ скола угла — III класс, С нарушением угла/режущего края — IV класс.',
     status: 'new'
   },
   {
-    id: 'demo-2',
-    tag: '#терапия',
-    title: 'Диф. диагностика: острый пульпит vs острый периодонтит',
-    theory: 'Пульпит: приступообразная боль, иррадиация, усиление ночью и от холодного/горячего; накусывание обычно безболезненно. Периодонтит: постоянная ноющая локализованная боль, резкая боль при накусывании/перкуссии, чувство «выросшего зуба».',
-    fullText: '[Демо-пример]\nКлючевые отличия острого пульпита и острого апикального периодонтита:\n1. Характер боли: при пульпите — приступообразная со светлыми промежутками, часто иррадиирует по ветвям тройничного нерва и усиливается ночью. При периодонтите — постоянная, ноющая, пациент точно указывает на больной зуб.\n2. Накусывание и перкуссия: при пульпите (кроме гнойной/финальной стадии) перкуссия безболезненна. При периодонтите — резкая боль даже от лёгкого прикосновения и ощущение «выросшего зуба».\n3. Температурная проба: при пульпите резкая длительная боль от холодного/горячего. При периодонтите пульпа некротизирована, реакция на температуру отсутствует или минимальна.',
-    question: 'Пациент чётко указывает на зуб 46, жалуется на постоянную ноющую боль, ощущение «выросшего зуба» и резкую боль при смыкании челюстей. На холодное зуб не реагирует. Наиболее вероятный диагноз?',
+    id: 'demo-2', type: 'quiz', tag: '#терапия',
+    title: 'Острый пульпит vs острый апикальный периодонтит',
+    theory: 'Пульпит: приступообразная боль, иррадиация, ночные боли, реакция на холод/горячее, перкуссия спокойна. Периодонтит: постоянная локализованная боль, чувство «выросшего зуба», резкая боль при накусывании.',
+    fullText: 'Дифференциальная диагностика:\n1. Боль: при пульпите — приступообразная с безболевыми промежутками, усиливается ночью. При периодонтите — постоянная ноющая, чётко локализованная.\n2. Перкуссия/накусывание: при пульпите обычно безболезненна; при периодонтите — резко болезненна + ощущение «выросшего зуба».\n3. Холод: при пульпите вызывает резкий приступ, при периодонтите реакция отсутствует (пульпа погибла).',
+    question: 'Пациент чётко указывает на зуб 46: постоянная ноющая боль, ощущение «выросшего зуба», резкая боль при смыкании зубов, на холод не реагирует. Ваш диагноз?',
     options: ['Острый очаговый пульпит', 'Острый апикальный периодонтит', 'Глубокий кариес'],
     correct: 1,
-    explanation: 'Сочетание постоянной локализованной боли, чувства «выросшего зуба», резкой боли при накусывании и отсутствия реакции на холод характерно для острого апикального периодонтита (пульпа уже погибла).',
+    explanation: 'Постоянная локализованная боль, чувство «выросшего зуба», боль при накусывании и отсутствие реакции на холод — клиника острого апикального периодонтита.',
     status: 'new'
   },
   {
-    id: 'demo-3',
-    tag: '#анатомия',
+    id: 'demo-3', type: 'quiz', tag: '#анатомия',
     title: 'Зубная формула FDI (система Виола)',
-    theory: 'Первая цифра — квадрант (1 верх. прав., 2 верх. лев., 3 нижн. лев., 4 нижн. прав.; молочные — 5–8). Вторая цифра — позиция от центра (1–8).',
-    fullText: '[Демо-пример]\nМеждународная двухцифровая система FDI:\n• Квадранты постоянных зубов (по часовой стрелке, глядя на пациента): 1 — верхний правый, 2 — верхний левый, 3 — нижний левый, 4 — нижний правый.\n• Молочные зубы обозначаются квадрантами 5, 6, 7, 8.\n• Вторая цифра (счёт от средней линии): 1,2 — резцы; 3 — клык; 4,5 — премоляры; 6,7,8 — моляры (8 — зуб мудрости).',
-    question: 'В карте пациента указано: «удаление корней зуба 36». О каком зубе идёт речь?',
+    theory: 'Первая цифра — квадрант (1 верх. прав., 2 верх. лев., 3 нижн. лев., 4 нижн. прав.; молочные — 5–8). Вторая цифра — позиция зуба от центра (1–8).',
+    fullText: 'Постоянные квадранты (по часовой стрелке, глядя на пациента): 1 — верхний правый, 2 — верхний левый, 3 — нижний левый, 4 — нижний правый. Вторая цифра: 1–2 резцы, 3 клык, 4–5 премоляры, 6–8 моляры.',
+    question: 'В карте указано: «удаление корней зуба 36». О каком зубе речь?',
     options: ['Нижний правый первый моляр', 'Нижний левый первый моляр', 'Верхний левый первый моляр', 'Нижний левый первый премоляр'],
     correct: 1,
-    explanation: 'Квадрант 3 — нижний левый сектор; цифра 6 — первый большой коренной зуб (первый моляр).',
+    explanation: 'Квадрант 3 — нижний левый сектор; 6 — первый моляр.',
     status: 'new'
   },
   {
-    id: 'demo-4',
-    tag: '#хирургия',
+    id: 'demo-4', type: 'quiz', tag: '#хирургия',
     title: 'Артикаин 4%: выбор концентрации эпинефрина',
-    theory: 'Стандартная концентрация артикаина — 4% (40 мг/мл). С эпинефрином 1:100 000 — выраженный гемостаз и дольше действие; 1:200 000 — безопаснее для пациентов из группы риска.',
-    fullText: '[Демо-пример]\nОсобенности выбора раствора артикаина 4%:\n• Артикаин 4% с эпинефрином 1:100 000 обеспечивает длительную анестезию (от 45–60 мин) и выраженный локальный гемостаз — удобен при травматичных хирургических вмешательствах и работе с пульпой.\n• Артикаин 4% с эпинефрином 1:200 000 содержит вдвое меньше вазоконстриктора, поэтому является вариантом выбора у детей, беременных (при необходимости), пожилых пациентов и лиц с сердечно-сосудистыми заболеваниями.',
-    question: 'Пожилому пациенту с артериальной гипертензией требуется плановое лечение неосложнённого кариеса. Какая концентрация эпинефрина в 4% артикаине предпочтительнее?',
-    options: ['4% с эпинефрином 1:100 000', '4% с эпинефрином 1:200 000'],
+    theory: 'Артикаин 4% с эпинефрином 1:100 000 — более длительное действие и выраженный гемостаз; 1:200 000 — вдвое меньше вазоконстриктора, безопаснее для группы риска.',
+    fullText: '1:100 000 применяют при травматичных вмешательствах и необходимости выраженного гемостаза. 1:200 000 предпочтителен для пожилых, детей, беременных (при необходимости) и пациентов с сердечно-сосудистыми заболеваниями.',
+    question: 'Пожилому пациенту с гипертонией нужно вылечить неосложнённый кариес. Какой вариант артикаина 4% предпочтительнее?',
+    options: ['С эпинефрином 1:100 000', 'С эпинефрином 1:200 000'],
     correct: 1,
-    explanation: 'У пациентов с сердечно-сосудистой патологией и у пожилых предпочтительна сниженная концентрация вазоконстриктора (1:200 000) при отсутствии необходимости длительного мощного гемостаза.',
+    explanation: 'При гипертонии и в пожилом возрасте безопаснее использовать сниженную концентрацию адреналина (1:200 000).',
+    status: 'new'
+  },
+  {
+    id: 'demo-5', type: 'order', tag: '#порядок_лечения',
+    title: 'Этапы препарирования полости по Блэку',
+    theory: 'Классическая последовательность 5 этапов подготовки кариозной полости.',
+    steps: [
+      'Раскрытие кариозной полости (создание доступа)',
+      'Профилактическое расширение полости',
+      'Некрэктомия (удаление размягчённого инфицированного дентина)',
+      'Формирование полости (условия для ретенции и резистентности)',
+      'Финирование краёв эмали (сглаживание, скос эмали)'
+    ],
+    fullText: '1. Раскрытие — удаление нависающих краёв эмали для обзора и доступа.\n2. Расширение — выведение границ в иммунные зоны / иссечение уязвимых фиссур (принцип Блэка).\n3. Некрэктомия — полное удаление поражённого размягчённого дентина (начинают со дна осторожно или с помощью кариес-маркера).\n4. Формирование — придание стенкам и дну формы, удерживающей пломбу.\n5. Финирование — сглаживание краёв эмали финирами/борами для плотного прилегания.',
+    status: 'new'
+  },
+  {
+    id: 'demo-6', type: 'order', tag: '#порядок_лечения',
+    title: 'Этапы пломбирования композитом (адгезивная техника)',
+    theory: 'Последовательность действий при постановке световой композитной пломбы.',
+    steps: [
+      'Очистка зуба от налёта и подбор оттенка пломбы',
+      'Препарирование кариозной полости',
+      'Изоляция зуба от влаги (коффердам / валики)',
+      'Протравливание и нанесение адгезива (бонда) с фотополимеризацией',
+      'Послойное внесение композита с засвечиванием каждого слоя',
+      'Моделирование, проверка прикуса, шлифовка и полировка'
+    ],
+    fullText: 'Без очистки от налёта нельзя точно подобрать цвет и добиться чистой адгезии. Абсолютная сухость (коффердам) критически важна перед протравливанием и нанесением бонда. Композит вносят слоями до ~2 мм для снижения полимеризационной усадки.',
+    status: 'new'
+  },
+  {
+    id: 'demo-7', type: 'flip', tag: '#инструменты',
+    title: 'Стоматологическое зеркало',
+    theory: 'Непрямой осмотр полости рта, отражение света на рабочее поле и аккуратное отведение мягких тканей (щёк, губ, языка).',
+    fullText: 'Базовый смотровой инструмент (входит в стандартный лоток вместе с зондом и пинцетом). Бывает с плоским и вогнутым (увеличивающим) стеклом.',
+    status: 'new'
+  },
+  {
+    id: 'demo-8', type: 'flip', tag: '#инструменты',
+    title: 'Диагностический (угловой) зонд',
+    theory: 'Поиск кариозных полостей, проверка состояния фиссур, плотности дентина, глубины полости и краевого прилегания пломб/коронок.',
+    fullText: 'Тонкая изогнутая рабочая часть даёт высокий тактильный контроль. Осторожно используют при глубоком кариесе, чтобы не перфорировать тонкую крышу пульповой камеры.',
+    status: 'new'
+  },
+  {
+    id: 'demo-9', type: 'flip', tag: '#инструменты',
+    title: 'Стоматологический пинцет (изогнутый)',
+    theory: 'Захват и перенос ватных валиков, тампонов, штифтов, мелких инструментов в полость рта, а также определение степени подвижности зубов.',
+    fullText: 'Изогнутые бранши с поперечными насечками позволяют надёжно удерживать мелкие расходники и проникать в дистальные отделы полости рта.',
+    status: 'new'
+  },
+  {
+    id: 'demo-10', type: 'flip', tag: '#инструменты',
+    title: 'Экскаватор стоматологический',
+    theory: 'Ручное удаление размягчённого дентина, остатков пищи и временных пломб.',
+    fullText: 'Имеет рабочую часть в виде острой ложечки с двух сторон. При некрэктомии дентина края ложечки ставят под углом, приподнимая пласты размягчённого дентина (при глубоком кариесе движение ведут аккуратно, чтобы не вскрыть пульпу).',
+    status: 'new'
+  },
+  {
+    id: 'demo-11', type: 'flip', tag: '#инструменты',
+    title: 'Гладилка и штопфер',
+    theory: 'Гладилка — для внесения и моделирования пломбировочного материала; штопфер (плаггер) — для его уплотнения (конденсации) в полости.',
+    fullText: 'Часто выпускаются в виде двустороннего комбинированного инструмента («гладилка-штопфер»). Плоская лопатка гладилки формует реставрацию, а закруглённый цилиндрический наконечник штопфера притирает материал к стенкам и дну.',
+    status: 'new'
+  },
+  {
+    id: 'demo-12', type: 'flip', tag: '#инструменты',
+    title: 'Пульпоэкстрактор (Barbed broach)',
+    theory: 'Одноразовый эндодонтический инструмент с шипами для захвата и извлечения пульпы из корневого канала.',
+    fullText: 'Тонкий стержень с косо расположенными шипами, направленными к ручке. Вводится в широкий канал без сильного давления, поворачивается вокруг оси для наматывания волокон пульпы и извлекается. Не предназначен для расширения стенок канала из-за хрупкости.',
     status: 'new'
   }
 ];
 
-let db = { cards: [], stats: { streak: 0, bestStreak: 0, solved: 0 } };
+let db = { v: 2, cards: [], stats: { streak: 0, bestStreak: 0, solved: 0 } };
 let blitzFilterTag = 'Все';
 let blitzLimit = 5;
 let libFilterTag = 'Все';
 let editingId = null;
 
 let blitz = {
-  active: false,
-  queue: [],
-  idx: 0,
-  phase: 'theory',
-  selected: null,
-  showFull: false,
-  correctCount: 0,
-  totalInitial: 0,
-  retried: new Set()
+  active: false, queue: [], idx: 0, phase: 'init',
+  selected: null, showFull: false, flipped: false,
+  orderPool: [], orderPicked: [], orderMistakes: 0, orderWrongFlash: null, orderSolved: false,
+  correctCount: 0, totalInitial: 0, retried: new Set()
 };
 
 function esc(s) {
   return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function normTag(t) {
@@ -563,6 +533,12 @@ function normTag(t) {
 
 function uid() {
   return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+}
+
+function getCardType(c) {
+  if (Array.isArray(c.steps) && c.steps.length >= 2) return 'order';
+  if (Array.isArray(c.options) && c.options.length >= 2 && c.question) return 'quiz';
+  return 'flip';
 }
 
 function showToast(msg) {
@@ -581,23 +557,32 @@ function loadData() {
       if (parsed && Array.isArray(parsed.cards)) {
         db = parsed;
         if (!db.stats) db.stats = { streak: 0, bestStreak: 0, solved: 0 };
+        if (!db.v || db.v < 2) {
+          const ids = new Set(db.cards.map(c => c.id));
+          DEMO_CARDS.forEach(dc => {
+            if (!ids.has(dc.id)) db.cards.push(JSON.parse(JSON.stringify(dc)));
+            else {
+              const old = db.cards.find(x => x.id === dc.id);
+              if (old && !old.type) old.type = dc.type;
+            }
+          });
+          db.v = 2;
+          saveData();
+        }
         return;
       }
     }
-    db = { cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
+    db = { v: 2, cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
     saveData();
   } catch (e) {
     document.getElementById('storageWarn').classList.remove('hidden');
-    db = { cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
+    db = { v: 2, cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
   }
 }
 
 function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-  } catch (e) {
-    document.getElementById('storageWarn').classList.remove('hidden');
-  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+  catch (e) { document.getElementById('storageWarn').classList.remove('hidden'); }
   updateHeader();
 }
 
@@ -615,22 +600,13 @@ function getAllTags() {
 
 function renderTagChips(containerId, activeTag, fnName) {
   const wrap = document.getElementById(containerId);
-  const tags = getAllTags();
-  wrap.innerHTML = tags.map(t =>
+  wrap.innerHTML = getAllTags().map(t =>
     `<button class="chip ${t === activeTag ? 'active' : ''}" onclick="${fnName}('${esc(t)}')">${esc(t)}</button>`
   ).join('');
 }
 
-function selectBlitzTag(t) {
-  blitzFilterTag = t;
-  renderTagChips('blitzTagChips', blitzFilterTag, 'selectBlitzTag');
-}
-
-function selectLibTag(t) {
-  libFilterTag = t;
-  renderTagChips('libTagChips', libFilterTag, 'selectLibTag');
-  renderLibrary();
-}
+function selectBlitzTag(t) { blitzFilterTag = t; renderTagChips('blitzTagChips', blitzFilterTag, 'selectBlitzTag'); }
+function selectLibTag(t) { libFilterTag = t; renderTagChips('libTagChips', libFilterTag, 'selectLibTag'); renderLibrary(); }
 
 function setLimit(n, btn) {
   blitzLimit = n;
@@ -643,16 +619,9 @@ function switchTab(tab) {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
     document.getElementById('nav-' + t).classList.toggle('active', t === tab);
   });
-  if (tab === 'blitz' && !blitz.active) {
-    renderTagChips('blitzTagChips', blitzFilterTag, 'selectBlitzTag');
-  }
-  if (tab === 'lib') {
-    renderTagChips('libTagChips', libFilterTag, 'selectLibTag');
-    renderLibrary();
-  }
-  if (tab === 'add') {
-    refreshExportSelect();
-  }
+  if (tab === 'blitz' && !blitz.active) renderTagChips('blitzTagChips', blitzFilterTag, 'selectBlitzTag');
+  if (tab === 'lib') { renderTagChips('libTagChips', libFilterTag, 'selectLibTag'); renderLibrary(); }
+  if (tab === 'add') refreshExportSelect();
 }
 
 /* ====== БЛИЦ ====== */
@@ -667,29 +636,18 @@ function shuffle(arr) {
 
 function startBlitz() {
   let pool = db.cards.filter(c => blitzFilterTag === 'Все' || normTag(c.tag) === blitzFilterTag);
-  if (pool.length === 0) {
-    showToast('В этой теме пока нет карточек');
-    return;
-  }
-  const onlyDue = document.getElementById('chkOnlyDue').checked;
-  if (onlyDue) {
-    const due = shuffle(pool.filter(c => c.status !== 'known'));
-    const rest = shuffle(pool.filter(c => c.status === 'known'));
-    pool = [...due, ...rest];
+  if (pool.length === 0) { showToast('В этой теме пока нет карточек'); return; }
+  if (document.getElementById('chkOnlyDue').checked) {
+    pool = [...shuffle(pool.filter(c => c.status !== 'known')), ...shuffle(pool.filter(c => c.status === 'known'))];
   } else {
     pool = shuffle(pool);
   }
   const selected = pool.slice(0, Math.min(blitzLimit, pool.length));
   blitz = {
-    active: true,
-    queue: selected.map(c => c.id),
-    idx: 0,
-    phase: 'init',
-    selected: null,
-    showFull: false,
-    correctCount: 0,
-    totalInitial: selected.length,
-    retried: new Set()
+    active: true, queue: selected.map(c => c.id), idx: 0, phase: 'init',
+    selected: null, showFull: false, flipped: false,
+    orderPool: [], orderPicked: [], orderMistakes: 0, orderWrongFlash: null, orderSolved: false,
+    correctCount: 0, totalInitial: selected.length, retried: new Set()
   };
   document.getElementById('blitz-setup').classList.add('hidden');
   document.getElementById('blitz-done').classList.add('hidden');
@@ -698,27 +656,30 @@ function startBlitz() {
 }
 
 function setupCardPhase() {
-  if (blitz.idx >= blitz.queue.length) {
-    finishBlitz();
-    return;
-  }
+  if (blitz.idx >= blitz.queue.length) { finishBlitz(); return; }
   const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
-  if (!card) {
-    blitz.idx++;
-    setupCardPhase();
-    return;
-  }
-  const hasQuiz = Array.isArray(card.options) && card.options.length >= 2 && card.question;
+  if (!card) { blitz.idx++; setupCardPhase(); return; }
+
+  const type = getCardType(card);
   const theoryFirst = document.getElementById('chkTheoryFirst').checked;
   blitz.selected = null;
   blitz.showFull = false;
+  blitz.flipped = false;
 
-  if (!hasQuiz) {
-    blitz.phase = 'read';
-  } else if (theoryFirst && card.theory && card.theory.trim()) {
-    blitz.phase = 'theory';
+  if (type === 'order') {
+    blitz.phase = 'order';
+    let items = card.steps.map((text, origIdx) => ({ origIdx, text, used: false }));
+    let shuffled = shuffle(items);
+    if (items.length > 1 && shuffled.every((x, i) => x.origIdx === i)) shuffled = shuffle(items);
+    blitz.orderPool = shuffled;
+    blitz.orderPicked = [];
+    blitz.orderMistakes = 0;
+    blitz.orderWrongFlash = null;
+    blitz.orderSolved = false;
+  } else if (type === 'quiz') {
+    blitz.phase = (theoryFirst && card.theory && card.theory.trim()) ? 'theory' : 'quiz';
   } else {
-    blitz.phase = 'quiz';
+    blitz.phase = 'flip';
   }
   renderBlitzCard();
 }
@@ -729,6 +690,12 @@ function statusBadge(st) {
   return '<span class="badge badge-new">Новое</span>';
 }
 
+function typeBadge(tp) {
+  if (tp === 'order') return '<span class="badge badge-type">🪜 Порядок</span>';
+  if (tp === 'quiz') return '<span class="badge badge-type">🎯 Кейс</span>';
+  return '<span class="badge badge-type">🏷 Термин</span>';
+}
+
 function renderBlitzCard() {
   const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
   const total = blitz.queue.length;
@@ -736,36 +703,81 @@ function renderBlitzCard() {
   document.getElementById('blitzBar').style.width = `${Math.round((blitz.idx / total) * 100)}%`;
 
   const box = document.getElementById('blitzCardBox');
-  const hdr = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-    <span class="badge">${esc(normTag(card.tag))}</span>
+  const tp = getCardType(card);
+  const hdr = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+    <div style="display:flex; gap:6px;"><span class="badge">${esc(normTag(card.tag))}</span>${typeBadge(tp)}</div>
     ${statusBadge(card.status)}
-  </div>
-  <div class="h2">${esc(card.title)}</div>`;
+  </div>`;
 
   if (blitz.phase === 'theory') {
-    box.innerHTML = hdr + `
-      <div class="muted" style="font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Короткая теория:</div>
+    box.innerHTML = hdr + `<div class="h2">${esc(card.title)}</div>
+      <div class="muted" style="font-size:12px; text-transform:uppercase;">Шпаргалка перед кейсом:</div>
       <div class="theory-box">${esc(card.theory)}</div>
-      <button class="btn btn-primary" onclick="blitzGoToQuiz()">Запомнил, к мини-кейсу →</button>
-    `;
+      <button class="btn btn-primary" onclick="blitzGoToQuiz()">Запомнил, к кейсу →</button>`;
     return;
   }
 
-  if (blitz.phase === 'read') {
-    const bodyText = card.fullText || card.theory || '';
-    box.innerHTML = hdr + `
-      <div class="full-box" style="margin-top:6px;">${esc(bodyText)}</div>
-      <div class="row" style="margin-top:14px;">
-        <button class="btn btn-warn" onclick="blitzSelfMark('repeat')">🔁 Повторить</button>
-        <button class="btn btn-ok" onclick="blitzSelfMark('known')">✅ Усвоено</button>
-      </div>
-    `;
+  if (blitz.phase === 'flip') {
+    const answerBody = card.theory || card.fullText || '';
+    const extraFull = (card.fullText && card.fullText !== card.theory) ? `<div class="full-box">${esc(card.fullText)}</div>` : '';
+    if (!blitz.flipped) {
+      box.innerHTML = hdr + `
+        <div class="flip-front" onclick="flipCardReveal()">
+          <div class="flip-title">${esc(card.title)}</div>
+          <div class="muted">Вспомните определение / назначение и нажмите сюда</div>
+        </div>
+        <button class="btn btn-primary" onclick="flipCardReveal()">👁 Показать ответ</button>`;
+    } else {
+      box.innerHTML = hdr + `<div class="h2">${esc(card.title)}</div>
+        ${answerBody ? `<div class="theory-box">${esc(answerBody)}</div>` : ''}
+        ${extraFull}
+        <div class="row" style="margin-top:14px;">
+          <button class="btn btn-warn" onclick="blitzSelfMark('repeat')">🔁 Повторить</button>
+          <button class="btn btn-ok" onclick="blitzSelfMark('known')">✅ Знаю</button>
+        </div>`;
+    }
+    return;
+  }
+
+  if (blitz.phase === 'order') {
+    const pickedHtml = blitz.orderPicked.map((origIdx, stepPos) => `
+      <div class="step-done"><span class="step-num">${stepPos + 1}</span><span>${esc(card.steps[origIdx])}</span></div>
+    `).join('');
+
+    const poolHtml = blitz.orderPool.map((item, pIdx) => {
+      if (item.used) return '';
+      const cls = 'opt-btn' + (blitz.orderWrongFlash === pIdx ? ' wrong' : '');
+      return `<button class="${cls}" onclick="pickOrderStep(${pIdx})">${esc(item.text)}</button>`;
+    }).join('');
+
+    let footer = '';
+    if (blitz.orderSolved) {
+      const clean = blitz.orderMistakes === 0;
+      footer = `
+        <div style="margin-top:12px; padding:12px; border-radius:12px; background:${clean ? 'var(--ok-bg)' : 'var(--warn-bg)'}; border:1px solid ${clean ? 'var(--ok)' : 'var(--warn)'};">
+          <strong>${clean ? '✅ Идеально! Все шаги без ошибок.' : `🔁 Собрано (ошибок: ${blitz.orderMistakes}) — закрепим позже`}</strong>
+        </div>
+        ${card.fullText ? `<button class="btn" style="margin-top:10px;" onclick="toggleFullText()">📖 ${blitz.showFull ? 'Скрыть пояснение' : 'Показать подробности'}</button>` : ''}
+        ${blitz.showFull && card.fullText ? `<div class="full-box">${esc(card.fullText)}</div>` : ''}
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-warn" onclick="blitzMarkAndNext('repeat')">🔁 Повторить</button>
+          <button class="btn btn-primary" onclick="blitzMarkAndNext('${clean ? 'known' : 'repeat'}')">Дальше →</button>
+        </div>`;
+    } else {
+      footer = `<button class="btn" style="margin-top:6px; font-size:13px; padding:9px;" onclick="revealOrderSteps()">💡 Сдаюсь, показать правильный порядок</button>`;
+    }
+
+    box.innerHTML = hdr + `<div class="h2">${esc(card.title)}</div>
+      <p class="muted" style="margin:0 0 10px;">Нажимайте на этапы в правильном порядке (${blitz.orderPicked.length}/${card.steps.length}):</p>
+      <div>${pickedHtml}</div>
+      <div style="margin-top:8px;">${poolHtml}</div>
+      ${footer}`;
     return;
   }
 
   // phase === 'quiz'
   const answered = blitz.selected !== null;
-  let optsHtml = card.options.map((opt, i) => {
+  const optsHtml = card.options.map((opt, i) => {
     let cls = 'opt-btn';
     if (answered) {
       if (i === card.correct) cls += ' correct';
@@ -779,37 +791,70 @@ function renderBlitzCard() {
     const isRight = blitz.selected === card.correct;
     feedbackHtml = `
       <div style="margin-top:12px; padding:12px; border-radius:12px; background:${isRight ? 'var(--ok-bg)' : 'var(--bad-bg)'}; border:1px solid ${isRight ? 'var(--ok)' : 'var(--bad)'};">
-        <strong>${isRight ? '✅ Верно!' : '❌ Ошибка — карточка уйдёт на повтор'}</strong>
+        <strong>${isRight ? '✅ Верно!' : '❌ Ошибка — уйдёт на повтор'}</strong>
         ${card.explanation ? `<div style="margin-top:6px; font-size:14px;">${esc(card.explanation)}</div>` : ''}
       </div>
-      ${card.fullText ? `<button class="btn" style="margin-top:10px;" onclick="toggleFullText()">📖 ${blitz.showFull ? 'Скрыть полный фрагмент' : 'Показать полный фрагмент текста'}</button>` : ''}
+      ${card.fullText ? `<button class="btn" style="margin-top:10px;" onclick="toggleFullText()">📖 ${blitz.showFull ? 'Скрыть текст' : 'Показать полный фрагмент'}</button>` : ''}
       ${blitz.showFull && card.fullText ? `<div class="full-box">${esc(card.fullText)}</div>` : ''}
       <div class="row" style="margin-top:12px;">
         <button class="btn btn-warn" onclick="blitzMarkAndNext('repeat')">🔁 Повторить</button>
         <button class="btn btn-primary" onclick="blitzMarkAndNext('${isRight ? 'known' : 'repeat'}')">Дальше →</button>
-      </div>
-    `;
+      </div>`;
   } else if (card.fullText) {
     feedbackHtml = `
-      <button class="btn" style="margin-top:6px; font-size:13px; padding:9px;" onclick="toggleFullText()">📖 ${blitz.showFull ? 'Скрыть текст' : 'Подсказка: открыть полный текст'}</button>
-      ${blitz.showFull ? `<div class="full-box">${esc(card.fullText)}</div>` : ''}
-    `;
+      <button class="btn" style="margin-top:6px; font-size:13px; padding:9px;" onclick="toggleFullText()">📖 ${blitz.showFull ? 'Скрыть текст' : 'Подсказка: полный текст'}</button>
+      ${blitz.showFull ? `<div class="full-box">${esc(card.fullText)}</div>` : ''}`;
   }
 
-  box.innerHTML = hdr + `
+  box.innerHTML = hdr + `<div class="h2">${esc(card.title)}</div>
     <p style="font-size:16px; line-height:1.5; margin:6px 0 14px;">${esc(card.question)}</p>
-    <div>${optsHtml}</div>
-    ${feedbackHtml}
-  `;
+    <div>${optsHtml}</div>${feedbackHtml}`;
 }
 
-function blitzGoToQuiz() {
-  blitz.phase = 'quiz';
+function blitzGoToQuiz() { blitz.phase = 'quiz'; renderBlitzCard(); }
+function flipCardReveal() { blitz.flipped = true; renderBlitzCard(); }
+function toggleFullText() { blitz.showFull = !blitz.showFull; renderBlitzCard(); }
+
+function pickOrderStep(poolIdx) {
+  if (blitz.orderSolved) return;
+  const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
+  const item = blitz.orderPool[poolIdx];
+  const expected = blitz.orderPicked.length;
+
+  if (item.origIdx === expected) {
+    item.used = true;
+    blitz.orderPicked.push(item.origIdx);
+    blitz.orderWrongFlash = null;
+    if (blitz.orderPicked.length === card.steps.length) {
+      blitz.orderSolved = true;
+      db.stats.solved = (db.stats.solved || 0) + 1;
+      if (blitz.orderMistakes === 0) {
+        db.stats.streak = (db.stats.streak || 0) + 1;
+        if (db.stats.streak > (db.stats.bestStreak || 0)) db.stats.bestStreak = db.stats.streak;
+        blitz.correctCount++;
+      } else {
+        db.stats.streak = 0;
+        card.status = 'repeat';
+      }
+      saveData();
+    }
+  } else {
+    blitz.orderMistakes++;
+    blitz.orderWrongFlash = poolIdx;
+    showToast('Не этот этап! Что идёт дальше?');
+  }
   renderBlitzCard();
 }
 
-function toggleFullText() {
-  blitz.showFull = !blitz.showFull;
+function revealOrderSteps() {
+  const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
+  blitz.orderMistakes++;
+  blitz.orderSolved = true;
+  blitz.orderPool.forEach(x => x.used = true);
+  blitz.orderPicked = card.steps.map((_, i) => i);
+  db.stats.streak = 0;
+  card.status = 'repeat';
+  saveData();
   renderBlitzCard();
 }
 
@@ -826,10 +871,7 @@ function blitzAnswer(idx) {
   } else {
     db.stats.streak = 0;
     card.status = 'repeat';
-    if (!blitz.retried.has(card.id)) {
-      blitz.retried.add(card.id);
-      blitz.queue.push(card.id);
-    }
+    if (!blitz.retried.has(card.id)) { blitz.retried.add(card.id); blitz.queue.push(card.id); }
   }
   saveData();
   renderBlitzCard();
@@ -837,28 +879,25 @@ function blitzAnswer(idx) {
 
 function blitzMarkAndNext(newStatus) {
   const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
-  if (card) {
-    card.status = newStatus;
-    saveData();
-  }
-  blitz.idx++;
-  setupCardPhase();
+  if (card) { card.status = newStatus; saveData(); }
+  blitz.idx++; setupCardPhase();
 }
 
 function blitzSelfMark(newStatus) {
   const card = db.cards.find(c => c.id === blitz.queue[blitz.idx]);
   if (card) {
     card.status = newStatus;
+    db.stats.solved = (db.stats.solved || 0) + 1;
     if (newStatus === 'known') {
       db.stats.streak = (db.stats.streak || 0) + 1;
+      if (db.stats.streak > (db.stats.bestStreak || 0)) db.stats.bestStreak = db.stats.streak;
       blitz.correctCount++;
     } else {
       db.stats.streak = 0;
     }
     saveData();
   }
-  blitz.idx++;
-  setupCardPhase();
+  blitz.idx++; setupCardPhase();
 }
 
 function finishBlitz() {
@@ -866,7 +905,7 @@ function finishBlitz() {
   document.getElementById('blitz-active').classList.add('hidden');
   document.getElementById('blitz-done').classList.remove('hidden');
   document.getElementById('blitzDoneText').textContent =
-    `Пройдено карточек: ${blitz.totalInitial}. Текущая серия: 🔥 ${db.stats.streak} (рекорд: ${db.stats.bestStreak}).`;
+    `Карточек пройдено: ${blitz.totalInitial}. Текущая серия: 🔥 ${db.stats.streak} (рекорд: ${db.stats.bestStreak}).`;
 }
 
 function exitBlitz() {
@@ -881,12 +920,11 @@ function exitBlitz() {
 function renderLibrary() {
   const q = (document.getElementById('libSearch').value || '').trim().toLowerCase();
   const st = document.getElementById('libStatusFilter').value;
-
   const list = db.cards.filter(c => {
     if (libFilterTag !== 'Все' && normTag(c.tag) !== libFilterTag) return false;
     if (st !== 'all' && c.status !== st) return false;
     if (q) {
-      const hay = `${c.tag} ${c.title} ${c.theory} ${c.fullText} ${c.question}`.toLowerCase();
+      const hay = `${c.tag} ${c.title} ${c.theory} ${c.fullText} ${c.question} ${(c.steps || []).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -895,74 +933,79 @@ function renderLibrary() {
   document.getElementById('libCount').textContent = `Найдено материалов: ${list.length}`;
   const container = document.getElementById('libList');
   if (list.length === 0) {
-    container.innerHTML = `<div class="card muted" style="text-align:center;">Ничего не найдено. Добавьте конспект во вкладке «➕ Добавить».</div>`;
+    container.innerHTML = `<div class="card muted" style="text-align:center;">Пусто. Добавьте материалы во вкладке «➕ Добавить».</div>`;
     return;
   }
-
-  container.innerHTML = list.map(c => `
-    <div class="lib-item" onclick="openReader('${esc(c.id)}')">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="badge">${esc(normTag(c.tag))}</span>
+  container.innerHTML = list.map(c => {
+    const tp = getCardType(c);
+    const prev = tp === 'order' ? c.steps.map((s, i) => `${i+1}) ${s}`).join(' → ') : (c.theory || c.fullText || c.question);
+    return `<div class="lib-item" onclick="openReader('${esc(c.id)}')">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <div style="display:flex; gap:6px;"><span class="badge">${esc(normTag(c.tag))}</span>${typeBadge(tp)}</div>
         ${statusBadge(c.status)}
       </div>
       <div class="lib-title">${esc(c.title)}</div>
-      <div class="lib-preview">${esc(c.fullText || c.theory || c.question)}</div>
-    </div>
-  `).join('');
+      <div class="lib-preview">${esc(prev)}</div>
+    </div>`;
+  }).join('');
 }
 
 function openReader(id) {
   const c = db.cards.find(x => x.id === id);
   if (!c) return;
-  const hasQuiz = Array.isArray(c.options) && c.options.length >= 2 && c.question;
+  const tp = getCardType(c);
+  const stepsHtml = tp === 'order' ? `
+    <div style="margin-top:10px;">
+      ${c.steps.map((s, i) => `<div class="step-done"><span class="step-num">${i+1}</span><span>${esc(s)}</span></div>`).join('')}
+    </div>` : '';
+  const quizHtml = tp === 'quiz' ? `
+    <div class="card" style="margin-top:12px; background:var(--card2);">
+      <div style="font-size:13px; color:var(--accent); font-weight:700; margin-bottom:6px;">Мини-кейс:</div>
+      <div style="font-size:15px; margin-bottom:10px;">${esc(c.question)}</div>
+      <button class="btn btn-sm" onclick="document.getElementById('rdrAns').classList.toggle('hidden')">👁 Показать ответ</button>
+      <div id="rdrAns" class="hidden" style="margin-top:10px; font-size:14px;">
+        <strong style="color:var(--ok);">Ответ: ${esc(c.options[c.correct] || '')}</strong>
+        ${c.explanation ? `<div style="margin-top:4px; color:var(--muted);">${esc(c.explanation)}</div>` : ''}
+      </div>
+    </div>` : '';
+
   document.getElementById('readerBody').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span class="badge">${esc(normTag(c.tag))}</span>
+      <div style="display:flex; gap:6px;"><span class="badge">${esc(normTag(c.tag))}</span>${typeBadge(tp)}</div>
       <button class="btn btn-sm" onclick="closeReader()">✕ Закрыть</button>
     </div>
     <div class="h2">${esc(c.title)}</div>
-    ${c.theory ? `<div class="theory-box"><strong>Тезис:</strong> ${esc(c.theory)}</div>` : ''}
+    ${c.theory ? `<div class="theory-box">${esc(c.theory)}</div>` : ''}
+    ${stepsHtml}
     ${c.fullText ? `<div class="full-box">${esc(c.fullText)}</div>` : ''}
-    ${hasQuiz ? `
-      <div class="card" style="margin-top:12px; background:var(--card2);">
-        <div style="font-size:13px; color:var(--accent); font-weight:700; margin-bottom:6px;">Мини-кейс к теме:</div>
-        <div style="font-size:15px; margin-bottom:10px;">${esc(c.question)}</div>
-        <button class="btn btn-sm" onclick="document.getElementById('rdrAns').classList.toggle('hidden')">👁 Показать ответ</button>
-        <div id="rdrAns" class="hidden" style="margin-top:10px; font-size:14px;">
-          <strong style="color:var(--ok);">Ответ: ${esc(c.options[c.correct] || '')}</strong>
-          ${c.explanation ? `<div style="margin-top:4px; color:var(--muted);">${esc(c.explanation)}</div>` : ''}
-        </div>
-      </div>
-    ` : ''}
+    ${quizHtml}
     <div class="row" style="margin-top:14px;">
-      <button class="btn btn-sm" onclick="toggleCardStatus('${esc(c.id)}')">🔄 Статус: ${c.status === 'known' ? 'Выучено' : c.status === 'repeat' ? 'Повтор' : 'Новое'}</button>
+      <button class="btn btn-sm" onclick="toggleCardStatus('${esc(c.id)}')">🔄 ${c.status === 'known' ? 'Выучено' : c.status === 'repeat' ? 'Повтор' : 'Новое'}</button>
       <button class="btn btn-sm" onclick="editCard('${esc(c.id)}')">✏️ Изменить</button>
       <button class="btn btn-bad btn-sm" onclick="deleteCard('${esc(c.id)}')">🗑</button>
-    </div>
-  `;
+    </div>`;
   document.getElementById('readerModal').classList.remove('hidden');
 }
 
-function closeReader() {
-  document.getElementById('readerModal').classList.add('hidden');
-}
+function closeReader() { document.getElementById('readerModal').classList.add('hidden'); }
 
 function toggleCardStatus(id) {
   const c = db.cards.find(x => x.id === id);
   if (!c) return;
   c.status = c.status === 'new' ? 'repeat' : c.status === 'repeat' ? 'known' : 'new';
-  saveData();
-  openReader(id);
-  renderLibrary();
+  saveData(); openReader(id); renderLibrary();
 }
 
 function deleteCard(id) {
   if (!confirm('Удалить эту карточку?')) return;
   db.cards = db.cards.filter(x => x.id !== id);
-  saveData();
-  closeReader();
-  renderLibrary();
-  showToast('Удалено');
+  saveData(); closeReader(); renderLibrary(); showToast('Удалено');
+}
+
+function toggleManualFields() {
+  const tp = document.getElementById('fType').value;
+  document.getElementById('boxQuizFields').classList.toggle('hidden', tp !== 'quiz');
+  document.getElementById('boxOrderFields').classList.toggle('hidden', tp !== 'order');
 }
 
 function editCard(id) {
@@ -972,24 +1015,26 @@ function editCard(id) {
   editingId = id;
   switchTab('add');
   switchAddMode('manual');
+  const tp = getCardType(c);
   document.getElementById('manualTitleHdr').textContent = 'Редактировать карточку';
   document.getElementById('btnCancelEdit').classList.remove('hidden');
+  document.getElementById('fType').value = tp;
+  toggleManualFields();
   document.getElementById('fTag').value = c.tag || '';
   document.getElementById('fTitle').value = c.title || '';
   document.getElementById('fTheory').value = c.theory || '';
   document.getElementById('fFull').value = c.fullText || '';
+  document.getElementById('fSteps').value = (c.steps || []).join('\n');
   document.getElementById('fQ').value = c.question || '';
   document.getElementById('fExp').value = c.explanation || '';
-  for (let i = 0; i < 4; i++) {
-    document.getElementById('fOpt' + i).value = (c.options && c.options[i]) ? c.options[i] : '';
-  }
+  for (let i = 0; i < 4; i++) document.getElementById('fOpt' + i).value = (c.options && c.options[i]) ? c.options[i] : '';
   const radios = document.getElementsByName('fCorrect');
   if (radios[c.correct || 0]) radios[c.correct || 0].checked = true;
 }
 
-/* ====== ДОБАВИТЬ И НАРЕЗАТЬ ====== */
+/* ====== ДОБАВИТЬ ====== */
 function switchAddMode(mode) {
-  ['manual', 'slice', 'io'].forEach(m => {
+  ['io', 'list', 'manual', 'slice'].forEach(m => {
     document.getElementById('add-' + m).classList.toggle('hidden', m !== mode);
     document.getElementById('st-' + m).classList.toggle('active', m === mode);
   });
@@ -998,181 +1043,205 @@ function switchAddMode(mode) {
 
 function resetManualForm() {
   editingId = null;
-  document.getElementById('manualTitleHdr').textContent = 'Новая карточка / кейс';
+  document.getElementById('manualTitleHdr').textContent = 'Новая карточка';
   document.getElementById('btnCancelEdit').classList.add('hidden');
-  ['fTag', 'fTitle', 'fTheory', 'fFull', 'fQ', 'fExp', 'fOpt0', 'fOpt1', 'fOpt2', 'fOpt3'].forEach(id => {
+  ['fTag', 'fTitle', 'fTheory', 'fFull', 'fSteps', 'fQ', 'fExp', 'fOpt0', 'fOpt1', 'fOpt2', 'fOpt3'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementsByName('fCorrect')[0].checked = true;
 }
 
 function saveManualCard() {
+  const tp = document.getElementById('fType').value;
   const tag = normTag(document.getElementById('fTag').value);
   const title = document.getElementById('fTitle').value.trim();
   const theory = document.getElementById('fTheory').value.trim();
   const fullText = document.getElementById('fFull').value.trim();
-  const question = document.getElementById('fQ').value.trim();
-  const explanation = document.getElementById('fExp').value.trim();
+  if (!title) { showToast('Напишите название'); return; }
 
-  if (!title) { showToast('Напишите заголовок темы'); return; }
-  if (!theory && !fullText && !question) { showToast('Добавьте текст или вопрос'); return; }
+  let payload = { tag, title, theory, fullText, type: tp, steps: [], question: '', options: [], correct: 0, explanation: '' };
 
-  const rawOpts = [0, 1, 2, 3].map(i => document.getElementById('fOpt' + i).value.trim());
-  let pickedRadio = 0;
-  document.getElementsByName('fCorrect').forEach(r => { if (r.checked) pickedRadio = Number(r.value); });
-
-  const options = [];
-  let correct = 0;
-  rawOpts.forEach((val, idx) => {
-    if (val) {
-      if (idx === pickedRadio) correct = options.length;
-      options.push(val);
-    }
-  });
-
-  if (question && options.length < 2) {
-    showToast('Для вопроса укажите минимум 2 варианта ответа');
-    return;
+  if (tp === 'order') {
+    const steps = document.getElementById('fSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (steps.length < 2) { showToast('Укажите минимум 2 шага с новой строки'); return; }
+    payload.steps = steps;
+  } else if (tp === 'quiz') {
+    const question = document.getElementById('fQ').value.trim();
+    const explanation = document.getElementById('fExp').value.trim();
+    const rawOpts = [0, 1, 2, 3].map(i => document.getElementById('fOpt' + i).value.trim());
+    let picked = 0;
+    document.getElementsByName('fCorrect').forEach(r => { if (r.checked) picked = Number(r.value); });
+    const options = []; let correct = 0;
+    rawOpts.forEach((v, idx) => { if (v) { if (idx === picked) correct = options.length; options.push(v); } });
+    if (!question || options.length < 2) { showToast('Для кейса нужны вопрос и 2+ варианта'); return; }
+    payload.question = question; payload.options = options; payload.correct = correct; payload.explanation = explanation;
+  } else {
+    if (!theory && !fullText) { showToast('Добавьте определение или описание'); return; }
   }
 
   if (editingId) {
     const c = db.cards.find(x => x.id === editingId);
-    if (c) {
-      Object.assign(c, { tag, title, theory, fullText, question, options, correct, explanation });
-    }
+    if (c) Object.assign(c, payload);
     showToast('Изменения сохранены');
   } else {
-    db.cards.unshift({
-      id: uid(),
-      tag, title, theory, fullText, question, options, correct, explanation,
-      status: 'new'
-    });
+    db.cards.unshift({ id: uid(), ...payload, status: 'new' });
     showToast('Карточка добавлена');
   }
+  saveData(); resetManualForm();
+}
+
+function addBulkList() {
+  const tag = normTag(document.getElementById('lTag').value || '#инструменты');
+  const lines = document.getElementById('lBody').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) { showToast('Вставьте список строк'); return; }
+
+  let added = 0;
+  lines.forEach(line => {
+    const m = line.match(/^(.+?)\s*(?:—|–|-|:|\t)\s+(.+)$/);
+    if (m) {
+      db.cards.unshift({
+        id: uid(), type: 'flip', tag,
+        title: m[1].trim(), theory: m[2].trim(), fullText: '',
+        steps: [], question: '', options: [], correct: 0, explanation: '', status: 'new'
+      });
+      added++;
+    }
+  });
+  if (!added) { showToast('Разделяйте название и суть знаком " — " или " : "'); return; }
   saveData();
-  resetManualForm();
+  document.getElementById('lBody').value = '';
+  showToast(`Добавлено карточек: ${added}`);
 }
 
 function sliceLongText() {
   const tag = normTag(document.getElementById('sTag').value);
   const baseTitle = document.getElementById('sTitle').value.trim() || 'Конспект';
   const body = document.getElementById('sBody').value.trim();
-  if (!body) { showToast('Вставьте текст для нарезки'); return; }
+  if (!body) { showToast('Вставьте текст'); return; }
 
-  const paras = body.split(/\n\s*\n+/).map(p => p.trim()).filter(p => p.length > 0);
-  const chunks = [];
-  let buf = '';
+  const paras = body.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+  const chunks = []; let buf = '';
   for (const p of paras) {
-    if ((buf + '\n\n' + p).length > 550 && buf.length > 0) {
-      chunks.push(buf.trim());
-      buf = p;
-    } else {
-      buf = buf ? (buf + '\n\n' + p) : p;
-    }
+    if ((buf + '\n\n' + p).length > 550 && buf) { chunks.push(buf.trim()); buf = p; }
+    else buf = buf ? (buf + '\n\n' + p) : p;
   }
   if (buf.trim()) chunks.push(buf.trim());
 
   chunks.forEach((chunk, i) => {
     db.cards.unshift({
-      id: uid(),
-      tag,
-      title: chunks.length > 1 ? `${baseTitle} (ч. ${i + 1}/${chunks.length})` : baseTitle,
-      theory: chunk.slice(0, 180) + (chunk.length > 180 ? '…' : ''),
-      fullText: chunk,
-      question: '',
-      options: [],
-      correct: 0,
-      explanation: '',
-      status: 'new'
+      id: uid(), type: 'flip', tag,
+      title: chunks.length > 1 ? `${baseTitle} (ч. ${i+1}/${chunks.length})` : baseTitle,
+      theory: chunk, fullText: '', steps: [], question: '', options: [], correct: 0, explanation: '', status: 'new'
     });
   });
-
   saveData();
-  document.getElementById('sBody').value = '';
-  document.getElementById('sTitle').value = '';
-  showToast(`Готово! Создано карточек: ${chunks.length}`);
+  document.getElementById('sBody').value = ''; document.getElementById('sTitle').value = '';
+  showToast(`Создано карточек: ${chunks.length}`);
 }
 
 /* ====== ИМПОРТ / ЭКСПОРТ ====== */
 function safeCopy(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('Скопировано в буфер!')).catch(() => fallbackCopy(text));
-  } else {
-    fallbackCopy(text);
-  }
+    navigator.clipboard.writeText(text).then(() => showToast('Скопировано!')).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
 }
 
 function fallbackCopy(text) {
   const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand('copy');
-    showToast('Скопировано!');
-  } catch (e) {
-    showToast('Не удалось скопировать');
-  }
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('Скопировано!'); }
+  catch (e) { showToast('Не удалось скопировать'); }
   document.body.removeChild(ta);
 }
 
 function copyAIPrompt() {
-  const prompt = `Преврати этот текст по стоматологии в JSON-массив карточек для моего тренажёра.
-У каждой карточки такие поля:
-- "tag": предмет, начиная с # (например "#терапия", "#хирургия", "#ортопедия")
-- "title": короткий заголовок темы
-- "theory": 2-3 коротких тезиса для быстрого повтора
-- "fullText": подробный отсортированный фрагмент текста
-- "question": клинический мини-кейс или диагностический вопрос по этой теме
-- "options": массив из 3-4 вариантов ответа
-- "correct": номер правильного ответа в массиве (начиная с 0)
-- "explanation": краткое пояснение, почему ответ верный
+  const prompt = `Сделай из этого материала JSON-массив карточек для DentBlitz 2.0 (терминология, инструментарий, порядок лечения и кейсы).
+Типы карточек в массиве:
+1) Инструмент / термин ("type": "flip"): поля tag (напр. "#инструменты"), title, theory (назначение), fullText (нюансы).
+2) Порядок лечения ("type": "order"): поля tag (напр. "#порядок_лечения"), title, theory, steps (массив этапов СТРОГО по порядку), fullText.
+3) Клинический кейс ("type": "quiz"): поля tag, title, theory, fullText, question, options (массив 3-4 вариантов), correct (индекс верного с 0), explanation.
 
-Верни ТОЛЬКО чистый JSON-массив без лишнего текста. Вот мой материал:\n\n[ВСТАВЬТЕ ТЕКСТ СЮДА]`;
+Верни ТОЛЬКО чистый JSON-массив. Вот материал:\n\n[ВСТАВЬТЕ ТЕКСТ ИЛИ PDF В ЧАТ]`;
   safeCopy(prompt);
 }
 
 function parseAndLoadJSON(rawText) {
-  let txt = String(rawText || '').trim();
-  txt = txt.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+  let txt = String(rawText || '').trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
   const data = JSON.parse(txt);
   const arr = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
-  if (!arr) throw new Error('Нужен JSON-массив карточек');
+  if (!arr) throw new Error('Нужен JSON-массив');
 
   let added = 0;
   arr.forEach(item => {
     if (!item || typeof item !== 'object') return;
     const opts = Array.isArray(item.options) ? item.options.map(String) : [];
+    const steps = Array.isArray(item.steps) ? item.steps.map(String) : [];
     const corr = Number(item.correct) || 0;
+    const tp = steps.length >= 2 ? 'order' : (opts.length >= 2 && item.question ? 'quiz' : 'flip');
     db.cards.unshift({
-      id: uid(),
+      id: uid(), type: tp,
       tag: normTag(item.tag || '#общее'),
       title: String(item.title || 'Без названия'),
       theory: String(item.theory || ''),
       fullText: String(item.fullText || ''),
-      question: String(item.question || ''),
-      options: opts,
-      correct: corr >= 0 && corr < opts.length ? corr : 0,
-      explanation: String(item.explanation || ''),
-      status: 'new'
+      steps, question: String(item.question || ''),
+      options: opts, correct: corr >= 0 && corr < opts.length ? corr : 0,
+      explanation: String(item.explanation || ''), status: 'new'
     });
     added++;
   });
-  saveData();
-  refreshExportSelect();
+  saveData(); refreshExportSelect();
   showToast(`Загружено карточек: ${added}`);
+}
+
+function parseCSV(text) {
+  const firstLine = text.split(/\r?\n/)[0] || '';
+  const delim = (!firstLine.includes(',') && firstLine.includes(';')) ? ';' : ',';
+  const rows = []; let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], nxt = text[i + 1];
+    if (inQ) {
+      if (ch === '"' && nxt === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === delim) { row.push(cur); cur = ''; }
+      else if (ch === '\r' && nxt === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; i++; }
+      else if (ch === '\n' || ch === '\r') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += ch;
+    }
+  }
+  if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+function loadCSVText(txt) {
+  const rows = parseCSV(txt);
+  let added = 0;
+  rows.forEach((r, idx) => {
+    const a = (r[0] || '').trim(), b = (r[1] || '').trim(), c = (r[2] || '').trim();
+    if (!a || !b) return;
+    if (idx === 0 && /^(front|question|term|вопрос|термин|название)$/i.test(a)) return;
+    db.cards.unshift({
+      id: uid(), type: 'flip', tag: normTag(c || '#импорт'),
+      title: a, theory: b, fullText: '', steps: [], question: '', options: [], correct: 0, explanation: '', status: 'new'
+    });
+    added++;
+  });
+  saveData(); refreshExportSelect();
+  showToast(`Из CSV добавлено: ${added}`);
 }
 
 function importJSON() {
   const raw = document.getElementById('ioInput').value;
-  if (!raw.trim()) { showToast('Вставьте JSON в поле'); return; }
+  if (!raw.trim()) { showToast('Поле пустое'); return; }
   try {
     parseAndLoadJSON(raw);
     document.getElementById('ioInput').value = '';
   } catch (e) {
-    showToast('Ошибка в формате JSON: ' + e.message);
+    showToast('Ошибка JSON: ' + e.message);
   }
 }
 
@@ -1181,10 +1250,13 @@ function importFromFile(ev) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
+    const txt = String(reader.result || '');
     try {
-      parseAndLoadJSON(reader.result);
+      if (/\.csv$/i.test(file.name)) loadCSVText(txt);
+      else parseAndLoadJSON(txt);
     } catch (e) {
-      showToast('Неверный JSON-файл');
+      try { loadCSVText(txt); }
+      catch (e2) { showToast('Не удалось прочитать файл'); }
     }
     ev.target.value = '';
   };
@@ -1200,28 +1272,21 @@ function exportJSON(copyOnly) {
   const tag = document.getElementById('exportTagSelect').value || 'Все';
   const items = db.cards.filter(c => tag === 'Все' || normTag(c.tag) === tag);
   const out = JSON.stringify(items, null, 2);
-  if (copyOnly) {
-    safeCopy(out);
-  } else {
+  if (copyOnly) safeCopy(out);
+  else {
     const blob = new Blob([out], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = `dentblitz_${tag === 'Все' ? 'all' : tag.slice(1)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('Файл скачан');
+    a.href = url; a.download = `dentblitz_${tag === 'Все' ? 'all' : tag.slice(1)}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url); showToast('Файл скачан');
   }
 }
 
 function resetDemoData() {
-  if (!confirm('Удалить текущую базу и вернуть 4 стартовые демо-карточки?')) return;
-  db = { cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
-  saveData();
-  refreshExportSelect();
-  showToast('Демо-база восстановлена');
+  if (!confirm('Сбросить базу до 12 стартовых карточек? Ваши добавленные карты удалятся.')) return;
+  db = { v: 2, cards: JSON.parse(JSON.stringify(DEMO_CARDS)), stats: { streak: 0, bestStreak: 0, solved: 0 } };
+  saveData(); refreshExportSelect(); showToast('Стартовая база восстановлена');
 }
 
 loadData();
